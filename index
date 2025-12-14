@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEKNOBITES | BENGKEL TEKNIK MURNI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome - Ikon untuk tema Bengkel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts: Rajdhani (Industrial/Technical Look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variabel Warna Industrial dan Bengkel */
+        :root {
+            --metal-grey: #333333;
+            --metal-silver: #D0D0D0;
+            --safety-red: #CC0000;
+            --warning-yellow: #FFD700;
+            --dark-oil: #1A1A1A;
+            --dark-steel: #252525;
+            --light-steel: #444444;
+        }
+
+        body {
+            background-color: var(--dark-oil);
+            color: var(--metal-silver);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            /* Pola Latar Belakang: Diamond Plate atau Plat Besi */
+            background-image: repeating-linear-gradient(45deg, var(--dark-oil), var(--dark-oil) 10px, var(--metal-grey) 10px, var(--metal-grey) 11px);
+            background-size: 22px 22px;
+        }
+
+        /* Styling Judul - Bold, Stencil/Industrial Look */
+        .industrial-title {
+            color: var(--warning-yellow);
+            text-shadow: 2px 2px 0px var(--safety-red);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Styling Kartu Menu - Panel Besi/Toolbox */
+        .workshop-card {
+            background: var(--dark-steel);
+            border: 3px solid var(--light-steel);
+            position: relative;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+            border-radius: 8px; /* Sudut sedikit melengkung */
+        }
+        
+        .workshop-card:hover {
+            background: var(--metal-grey);
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7), 0 0 15px var(--warning-yellow);
+        }
+        
+        /* Baut/Screw pada Sudut */
+        .bolt {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: var(--metal-silver);
+            border-radius: 50%;
+            border: 1px solid var(--dark-steel);
+            z-index: 10;
+        }
+        .bolt.tl { top: -4px; left: -4px; }
+        .bolt.tr { top: -4px; right: -4px; }
+        .bolt.bl { bottom: -4px; left: -4px; }
+        .bolt.br { bottom: -4px; right: -4px; }
+
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+
+        /* Gaya Terminal diubah menjadi Monitor Command Lama */
+        .terminal-box {
+            font-family: monospace;
+            border: 2px solid var(--light-steel);
+            background: var(--metal-grey);
+            color: #000;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        .terminal-box input, .terminal-box textarea {
+            background: var(--dark-oil) !important;
+            color: var(--warning-yellow) !important;
+            border: 1px solid var(--light-steel);
+        }
+
+        /* Bentuk Tombol Industrial */
+        .industrial-btn {
+            background-color: var(--safety-red);
+            color: white;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border: 2px solid var(--dark-oil);
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            transition: background-color 0.2s;
+        }
+        .industrial-btn:hover {
+            background-color: #AA0000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- HEADER SYSTEM - Industrial Look -->
+    <header class="p-4 border-b-8 border-gray-600 bg-gray-900 sticky top-0 z-40 shadow-xl shadow-black/50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-4">
+                <i class="fas fa-tools text-5xl text-warning-yellow animate-pulse"></i> <!-- Ikon Tool/Alat -->
+                <div>
+                    <h1 class="text-6xl font-extrabold industrial-title tracking-wider">TEKNOBITES</h1>
+                    <p class="text-xs tracking-[0.2em] uppercase text-metal-silver">STASIUN SERVIS ENERGI | BENGKEL TEKNIK MURNI 11-6</p>
+                </div>
+            </div>
+            
+            <div class="mt-4 md:mt-0 text-right font-mono text-sm">
+                <div class="bg-dark-steel px-4 py-2 border-2 border-light-steel rounded shadow-inner shadow-black/50">
+                    <p class="text-metal-silver"><i class="fas fa-clock blink text-safety-red"></i> TARGET OPERASI: 17 DESEMBER</p>
+                    <p class="text-warning-yellow font-bold"><i class="fas fa-map-marker-alt text-safety-red"></i> LOKASI BENGKEL: LAB FISIKA</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- RUNNING TEXT - Panggilan Aksi (Warning Tape) -->
+    <div class="bg-warning-yellow text-dark-oil font-bold font-mono overflow-hidden py-1 border-y-4 border-black">
+        <div class="whitespace-nowrap animate-[marquee_15s_linear_infinite]">
+            >>> PANGGILAN WORKSHOP: BAZAR AKBAR TEKNOBITES DIMULAI >>> TEMUKAN KAMI DI LAB FISIKA >>> KAMI SIAP MENG-UPGRADE ENERGI DAN MOOD ANDA >>> SEMUA SUKU CADANG RASA BARU! >>>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-6">
+
+        <!-- Intro Text - Panel Pengumuman Kaca Bening -->
+        <section class="mb-12 text-center border-4 border-light-steel p-8 bg-black/50 relative overflow-hidden rounded-lg shadow-xl">
+            <div class="absolute top-0 right-0 p-2 text-xs text-metal-silver font-mono bg-dark-oil px-3 rounded-bl-lg">STATUS: HIGH PERFORMANCE</div>
+            <h2 class="text-3xl font-bold mb-4 uppercase inline-block border-b-4 border-safety-red pb-1 text-warning-yellow">BENGKEL RASA: SERVIS UNTUK JUARA</h2>
+            <p class="text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto font-light text-metal-silver">
+                Selamat datang di **TEKNOBITES**, stand resmi dari <span class="bg-safety-red text-white px-1 font-bold">Kelas 11-6 Teknik Murni</span>. Kami mengubah konsep makanan menjadi sebuah *service maintenance* untuk energi tubuh Anda. Setiap produk diracik oleh montir terbaik kami dengan <span class="text-warning-yellow font-bold">presisi 100%</span>.
+                <br><br>
+                <span class="text-sm font-mono text-gray-500">JAMINAN: RASA PREMIUM, HARGA PELAJAR, KUALITAS BINTANG LIMA.</span>
+            </p>
+        </section>
+
+        <!-- KATALOG SUKU CADANG (MENU) - Panel Toolbox -->
+        <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 text-warning-yellow">
+            <i class="fas fa-cogs text-3xl"></i> KATALOG SUKU CADANG & BAHAN BAKAR PRIMER
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- PRODUCT 1: ALPUKAT (COOLANT) -->
+            <div class="workshop-card p-6 flex flex-col h-full group">
+                <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+                <div class="border-b-2 border-light-steel pb-2 mb-4 flex justify-between items-end">
+                    <span class="text-4xl font-bold text-safety-red">COOL-01</span>
+                    <span class="text-xs border border-light-steel px-1 text-metal-silver">CAIRAN_PENDINGIN</span>
+                </div>
+                
+                <div class="text-center py-6 mb-4 group-hover:bg-black/40 transition duration-300">
+                    <i class="fas fa-oil-can text-6xl text-blue-400 mb-2"></i> <!-- Ikon Oli/Pelumas -->
+                    <h4 class="text-2xl font-bold uppercase text-warning-yellow">ALPUKAT LIQUID COOLANT</h4>
+                </div>
+
+                <div class="space-y-4 flex-grow font-light text-sm">
+                    <p class="text-metal-silver">
+                        <span class="font-bold text-white">> DESKRIPSI SERVIS:</span><br>
+                        Minuman Alpukat segar yang sangat dingin, berfungsi sebagai **Pendingin Mesin Tubuh (Coolant)**. Dibuat dengan alpukat mentega pilihan dan racikan susu kental yang pas. Solusi cepat untuk *overheating* setelah beraktivitas.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 pt-2 border-t border-dashed border-light-steel">
+                        <div><i class="fas fa-check text-safety-red"></i> Alpukat Mentega</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Kalibrasi Manis Optimal</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Topping Pilihan (Milo/Keju)</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Servis Cepat</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t-2 border-light-steel flex justify-between items-center">
+                    <div class="text-right">
+                        <div class="text-xs text-gray-400">HARGA SUKU CADANG</div>
+                        <div class="text-3xl font-bold text-warning-yellow">Rp 7.000</div>
+                    </div>
+                    <button class="industrial-btn transition hover:shadow-lg" onclick="addToQueue('ALPUKAT LIQUID COOLANT', 'COOL-01')">
+                        ORDER [CHECKOUT]
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: COOKIES (REPAIR KIT) -->
+            <div class="workshop-card p-6 flex flex-col h-full group">
+                <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+                <div class="border-b-2 border-light-steel pb-2 mb-4 flex justify-between items-end">
+                    <span class="text-4xl font-bold text-safety-red">REPAIR-02</span>
+                    <span class="text-xs border border-light-steel px-1 text-metal-silver">PAKET_UPGRADE</span>
+                </div>
+                
+                <div class="text-center py-6 mb-4 group-hover:bg-black/40 transition duration-300">
+                    <i class="fas fa-toolbox text-6xl text-orange-400 mb-2"></i> <!-- Ikon Kotak Alat -->
+                    <h4 class="text-2xl font-bold uppercase text-warning-yellow">COOKIES & ICE CREAM UPGRADE KIT</h4>
+                </div>
+
+                <div class="space-y-4 flex-grow font-light text-sm">
+                    <p class="text-metal-silver">
+                        <span class="font-bold text-white">> DESKRIPSI SERVIS:</span><br>
+                        Paket Servis Cepat **(Emergency Maintenance)** yang menggabungkan dua tekstur kontras: Cookies renyah yang hangat dan Ice Cream Vanilla yang beku. Solusi cepat dan premium untuk *upgrade* suasana hati Anda.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 pt-2 border-t border-dashed border-light-steel">
+                        <div><i class="fas fa-check text-safety-red"></i> Cookies Homemade</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Ice Cream Premium</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Perpaduan Rasa Hangat-Dingin</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Sangat Memuaskan</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t-2 border-light-steel flex justify-between items-center">
+                    <div class="text-right">
+                        <div class="text-xs text-gray-400">HARGA SUKU CADANG</div>
+                        <div class="text-3xl font-bold text-warning-yellow">Rp 8.000</div>
+                    </div>
+                    <button class="industrial-btn transition hover:shadow-lg" onclick="addToQueue('COOKIES & ICE CREAM UPGRADE KIT', 'REPAIR-02')">
+                        ORDER [CHECKOUT]
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3: CIRENG (FUEL CELL) -->
+            <div class="workshop-card p-6 flex flex-col h-full group">
+                <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+                <div class="border-b-2 border-light-steel pb-2 mb-4 flex justify-between items-end">
+                    <span class="text-4xl font-bold text-safety-red">FUEL-03</span>
+                    <span class="text-xs border border-light-steel px-1 text-metal-silver">BAHAN_BAKAR_PADAT</span>
+                </div>
+                
+                <div class="text-center py-6 mb-4 group-hover:bg-black/40 transition duration-300">
+                    <div class="relative inline-block">
+                        <i class="fas fa-gas-pump text-6xl text-red-500 mb-2 absolute top-0 left-0 opacity-50 animate-pulse"></i>
+                        <i class="fas fa-fire text-6xl text-warning-yellow mb-2"></i> <!-- Ikon Api/Pembakaran -->
+                    </div>
+                    <h4 class="text-2xl font-bold uppercase text-warning-yellow">CIRENG REACTOR FUEL CELL</h4>
+                </div>
+
+                <div class="space-y-4 flex-grow font-light text-sm">
+                    <p class="text-metal-silver">
+                        <span class="font-bold text-white">> DESKRIPSI SERVIS:</span><br>
+                        **Bahan Bakar Utama (Fuel Cell)** yang wajib dicoba! Cireng yang kami olah hingga sangat kenyal, renyah di luar, dan gurih di dalam. Disajikan dengan saus keju spesial sebagai **Booster Additive** yang gurih dan kental.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-400 pt-2 border-t border-dashed border-light-steel">
+                        <div><i class="fas fa-check text-safety-red"></i> Tekstur Kenyal Optimal</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Saus Keju Kental Spesial</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Energi Karbohidrat</div>
+                        <div><i class="fas fa-check text-safety-red"></i> Pedas Level (Opsional)</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t-2 border-light-steel flex justify-between items-center">
+                    <div class="text-right">
+                        <div class="text-xs text-gray-400">HARGA SUKU CADANG</div>
+                        <div class="text-3xl font-bold text-warning-yellow">Rp 8.000</div>
+                    </div>
+                    <button class="industrial-btn transition hover:shadow-lg" onclick="addToQueue('CIRENG REACTOR FUEL CELL', 'FUEL-03')">
+                        ORDER [CHECKOUT]
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FITUR MENARIK LAMA: TERMINAL CHAT (PESAN & KESAN) -->
+        <section class="mt-16 mb-10">
+            <h3 class="text-xl font-bold mb-4 text-safety-red border-l-4 border-safety-red pl-3">
+                > PROTOKOL KOMUNIKASI WORKSHOP (KIRIM PESAN & KESAN)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Input Panel -->
+                <div class="terminal-box p-4 rounded shadow-lg shadow-black/50">
+                    <div class="text-xs mb-4 text-dark-oil">root@tekno-bengkel:~# input_service_request.sh</div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm mb-1 text-dark-oil">> USER ID (NAMA ANDA):</label>
+                        <input type="text" id="username" class="w-full p-2 focus:outline-none" placeholder="Contoh: Montir Budi">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm mb-1 text-dark-oil">> DATA INPUT (PESAN/APRESIASI):</label>
+                        <textarea id="usermsg" rows="3" class="w-full p-2 focus:outline-none" placeholder="Tuliskan semangat atau review terbaikmu di sini..."></textarea>
+                    </div>
+
+                    <button onclick="kirimPesan()" class="industrial-btn w-full tracking-widest transition duration-300">
+                        [ EXECUTE ] KIRIM DATA
+                    </button>
+                </div>
+
+                <!-- Display Panel (Console Log) -->
+                <div class="terminal-box p-4 rounded overflow-hidden flex flex-col h-64 md:h-auto bg-dark-steel border-2 border-light-steel">
+                    <div class="text-xs border-b border-gray-600 pb-1 mb-2 flex justify-between text-warning-yellow">
+                        <span>WORKSHOP LOG LIVE FEED</span>
+                        <span class="animate-pulse text-safety-red">● ACTIVE</span>
+                    </div>
+                    <div id="chat-display" class="overflow-y-auto space-y-2 text-sm font-mono flex-grow pr-2 text-metal-silver">
+                        <!-- Default Chat -->
+                        <div>
+                            <span class="text-warning-yellow">[SYSTEM]:</span> 
+                            <span class="text-white">Montir Teknobites siap melayani Anda!</span>
+                        </div>
+                        <div>
+                            <span class="text-safety-red">[MONTIR_11-6]:</span>
+                            <span class="text-white">Semua bahan bakar dan pendingin sudah teruji kualitasnya!</span>
+                        </div>
+                        <div>
+                            <span class="text-orange-300">[PELANGGAN]:</span> 
+                            <span class="text-white">Siap isi bensin di Lab Fisika!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FITUR TAMBAHAN: WORKSHOP STATUS (Gauge/Meter Style) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 text-center text-xs font-mono text-gray-500 border-t-4 border-light-steel pt-8">
+            <div class="bg-metal-grey p-4 rounded shadow-md shadow-black/50 border-b-4 border-safety-red">
+                <i class="fas fa-wrench mb-1 block text-safety-red text-2xl"></i>
+                <span class="text-white font-bold">KUALITAS: TERJAMIN</span>
+            </div>
+            <div class="bg-metal-grey p-4 rounded shadow-md shadow-black/50 border-b-4 border-safety-red">
+                <i class="fas fa-users mb-1 block text-safety-red text-2xl"></i>
+                <span class="text-white font-bold">MEKANIK: 11-6</span>
+            </div>
+            <div class="bg-metal-grey p-4 rounded shadow-md shadow-black/50 border-b-4 border-safety-red">
+                <i class="fas fa-tachometer-alt mb-1 block text-safety-red text-2xl"></i>
+                <span class="text-white font-bold">PERFORMA RASA: MAKSIMAL</span>
+            </div>
+            <div class="bg-metal-grey p-4 rounded shadow-md shadow-black/50 border-b-4 border-safety-red">
+                <i class="fas fa-map-pin mb-1 block text-safety-red text-2xl"></i>
+                <span class="text-white font-bold">LOKASI: FISIKA ZONE</span>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-center py-6 border-t-4 border-safety-red mt-auto shadow-inner shadow-black/50">
+        <p class="text-metal-silver font-mono text-sm">
+            &copy; 2025 TEKNOBITES PROJECT | BENGKEL TEKNIK MURNI | <span class="text-warning-yellow">KAMI SIAP MENG-UPGRADE ANDA.</span>
+        </p>
+    </footer>
+
+    <script>
+        // Fungsi untuk menampilkan pesan ke log (mengganti alert)
+        function alertMessage(msg, colorVar) {
+            const display = document.getElementById('chat-display');
+            const color = `var(--${colorVar})`;
+            const metalSilver = 'var(--metal-silver)';
+
+            const msgDiv = document.createElement('div');
+            // Menjaga format log yang konsisten dengan chat lainnya
+            msgDiv.innerHTML = `<span style="color: ${color}">[WORKSHOP]:</span> <span style="color: ${metalSilver}">${msg}</span>`;
+            display.appendChild(msgDiv);
+            display.scrollTop = display.scrollHeight;
+            
+            // Hapus pesan setelah 5 detik agar log tidak penuh
+            setTimeout(() => {
+                if(msgDiv.parentNode) msgDiv.remove();
+            }, 5000); 
+        }
+
+        // Fungsi untuk menambahkan pesanan (notifikasi)
+        function addToQueue(productName, productCode) {
+            alertMessage(`[REQUEST]: Order ${productCode} (${productName}) diterima. Segera diproses.`, 'warning-yellow');
+        }
+
+        // Fungsi untuk mengirim pesan (Chat Log)
+        function kirimPesan() {
+            const user = document.getElementById('username').value.trim();
+            const msg = document.getElementById('usermsg').value.trim();
+            const display = document.getElementById('chat-display');
+            const safetyRed = 'var(--safety-red)';
+            const warningYellow = 'var(--warning-yellow)';
+            const metalSilver = 'var(--metal-silver)';
+
+
+            if(user === "" || msg === "") {
+                // Tampilkan pesan error custom di log chat (Menggantikan alert)
+                const errorMsg = document.createElement('div');
+                errorMsg.innerHTML = `<span style="color: ${safetyRed}">[ERROR]:</span> <span style="color: ${metalSilver}">ID Pengguna dan Pesan harus diisi.</span>`;
+                display.appendChild(errorMsg);
+                display.scrollTop = display.scrollHeight;
+                setTimeout(() => errorMsg.remove(), 3000); 
+                return;
+            }
+
+            // Buat elemen pesan baru
+            const newLine = document.createElement('div');
+            // Efek berkedip saat pesan baru masuk
+            newLine.classList.add('animate-pulse', 'pl-2', 'py-1', 'bg-black/50'); 
+            newLine.style.borderLeft = `2px solid ${warningYellow}`;
+            
+            const now = new Date();
+            const time = now.getHours() + ":" + String(now.getMinutes()).padStart(2, '0');
+
+            newLine.innerHTML = `
+                <span style="color: ${warningYellow}">[${user.toUpperCase().substring(0, 15)}]:</span> 
+                <span style="color: ${metalSilver}">${msg}</span>
+                <span class="text-[10px] text-gray-500 float-right mt-1">< ${time} ></span>
+            `;
+
+            display.appendChild(newLine);
+            
+            // Auto scroll ke bawah
+            display.scrollTop = display.scrollHeight;
+
+            // Reset Input
+            document.getElementById('username').value = "";
+            document.getElementById('usermsg').value = "";
+            
+            // Hapus efek pulse setelah 1 detik
+            setTimeout(() => newLine.classList.remove('animate-pulse', 'bg-black/50'), 1000);
+            setTimeout(() => newLine.style.borderLeft = 'none', 1000);
+        }
+
+        // Efek Suara Tombol (Visual feedback via console)
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log("WORKSHOP_PROTOCOL // TRANSACTION_INITIATED");
+            });
+        });
+        
+        // Animasi Marquee CSS
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes marquee {
+                0% { transform: translateX(100%); }
+                100% { transform: translateX(-100%); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Tidak perlu lagi memanggil updateDataCore()
+
+    </script>
+</body>
+</html>
